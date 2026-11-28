@@ -89,6 +89,19 @@ tr.pick:hover td,tr.sel td{background:color-mix(in srgb,var(--now) 8%,transparen
 
 <section class="band" style="padding-top:0"><div class="wrap two">
   <div class="panel">
+    <h2>Şu an kim bekleniyor?</h2>
+    <div class="fig-num" id="waitWho" style="font-size:28px">–</div>
+    <p class="note" id="waitWhy" style="margin-top:6px"></p>
+  </div>
+  <div class="panel">
+    <h2>Canlı akış</h2>
+    <ol id="log" style="list-style:none;margin:0;padding:0;max-height:420px;overflow:auto"></ol>
+    <div class="empty" id="logEmpty">Henüz kayıt yok.</div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap two">
+  <div class="panel">
     <h2>11 skill</h2>
     <div class="skills" id="skills"></div>
     <p class="note">Skill'ler ayrı ajanlar değil, tek Claude'un sırası gelince açtığı talimatlar. Çalışmada kullanılanı pembe çizgiyle işaretlenir.</p>
@@ -164,7 +177,13 @@ function renderState(){
   $("nextRun").textContent=state&&state.next_run?fmtTime(state.next_run):"Kurulmadı";
   $("headline").textContent=live?`Şu an: ${live.title||"bir video"} — ${live.current||"çalışıyor"}`:(state&&state.headline)||"Her videonun her adımı burada: hangi skill çalışıyor, ne zaman başladı, ne zaman bitti.";
 }
-function renderAll(){renderRoute();renderRuns();renderState();}
+function renderWait(){
+  const w=state&&state.waiting_on;
+  const L={claude:"Claude çalışıyor",sen:"Senin cevabın bekleniyor",sistem:"Bir sistem bekleniyor",yok:"Kimse beklenmiyor"};
+  $("waitWho").textContent=w?(L[w.who]||w.who):"–";
+  $("waitWhy").textContent=w?(w.why||""):"";
+}
+function renderAll(){renderRoute();renderRuns();renderState();renderWait();}
 
 $("runs").addEventListener("click",e=>{const tr=e.target.closest("tr[data-id]");if(!tr)return;selected=tr.dataset.id;renderRoute();renderRuns();});
 renderAll();
@@ -175,7 +194,13 @@ setInterval(()=>{if(runs.some(r=>r.status==="running"))renderAll();},1000);
   if(!db){$("nowState").lastChild.textContent="Veri yok (oturum açın)";return;}
   const t=setTimeout(()=>{$("nowState").lastChild.textContent="Veriye ulaşılamıyor";},10000);
   db.collection("runs").orderBy("started","desc").limit(50).onSnapshot(s=>{if(!s.metadata.fromCache)clearTimeout(t);runs=s.docs.map(d=>({id:d.id,...d.data()}));renderAll();},()=>{clearTimeout(t);$("nowState").lastChild.textContent="Bağlantı koptu";});
-  db.doc("system/state").onSnapshot(d=>{state=d.exists?d.data():null;renderState();},()=>{});
+  db.doc("system/state").onSnapshot(d=>{state=d.exists?d.data():null;renderState();renderWait();},()=>{});
+  db.collection("log").orderBy("t","desc").limit(80).onSnapshot(s=>{
+    const rows=s.docs.map(d=>d.data());
+    $("logEmpty").hidden=rows.length>0;
+    const WHO={claude:"Claude",motor:"Motor (skill yok)",skill:"Skill",sen:"Sen",sistem:"Sistem"};
+    $("log").innerHTML=rows.map(r=>`<li style="display:grid;grid-template-columns:auto 1fr;gap:4px 12px;padding:8px 0;border-bottom:1px solid var(--line)"><span class="st-time">${esc(fmtTime(r.t))}</span><span><span class="tag ${r.kind==="hata"?"failed":r.kind==="bitti"?"done":r.kind==="bekliyor"?"waiting":"running"}">${esc(WHO[r.who]||r.who||"")}${r.skill?" · "+esc(r.skill):""}</span> ${esc(r.text)}</span></li>`).join("");
+  },()=>{});
 })();
 }
 </script>
