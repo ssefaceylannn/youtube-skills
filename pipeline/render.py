@@ -287,7 +287,7 @@ def tts(text):
     if os.path.exists(mp3) and os.path.exists(js):
         return mp3, json.load(open(js)), 0
     d = http_json(f"https://api.elevenlabs.io/v1/text-to-speech/{v['voice_id']}/with-timestamps"
-                  "?output_format=mp3_44100_192",
+                  "?output_format=mp3_44100_128",
                   {"text": text, "model_id": v["model_id"],
                    "voice_settings": {"stability": v["stability"], "similarity_boost": v["similarity_boost"]}},
                   {"xi-api-key": "proxy-injected"}, timeout=300)
