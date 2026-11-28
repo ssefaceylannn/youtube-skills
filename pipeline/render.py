@@ -12,7 +12,7 @@ Kalite kurallari (kanal kurali): kaynak klip >= 1920x1080 (uzun) / >= 1080x1920 
 buyutme yok. Yapay zeka uretimi, 3D, animasyon ve hayvanat bahcesi etiketli klipler elenir.
 Her sahnenin klibi, etiketlerinde sahnenin "must" kelimelerinden birini tasimak zorundadir.
 """
-import base64, datetime, hashlib, json, math, os, random, re, shutil, subprocess, sys, urllib.error, urllib.parse, urllib.request
+import base64, datetime, hashlib, json, math, os, random, re, shutil, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CONFIG = json.load(open(os.path.join(HERE, "config.json"), encoding="utf-8"))
@@ -131,7 +131,66 @@ def find_visual(query, must, need, used, workdir, mode, seed, also=None):
                 used.add(h["id"])
                 return {"path": path, "id": h["id"], "source": h["pageURL"], "user": h["user"],
                         "size": f"{w}x{hh}", "duration": ffprobe_dur(path), "query": q, "tags": h["tags"]}
-    return unsplash_photo(query, must, used, workdir, mode, also)
+    return (unsplash_photo(query, must, used, workdir, mode, also)
+            or commons_photo(query, must, used, workdir, mode, also))
+
+COMMONS_UA = {"User-Agent": "yt-pipeline/2.0 (https://github.com/ssefaceylannn/youtube-skills)"}
+OK_LICENSES = ("public domain", "cc0", "pdm", "cc by 2.0", "cc by 2.5", "cc by 3.0", "cc by 4.0", "cc-by")
+
+def _strip_html(t): return re.sub(r"<[^>]+>", " ", t or "").strip()
+
+def commons_photo(query, must, used, workdir, mode, also=None):
+    """Son yedek: Wikimedia Commons. Yalnizca kamu mali, CC0 ve CC BY (paylasimli-benzer degil). Buyutme yok."""
+    W, H = (1920, 1080) if mode == "long" else (1080, 1920)
+    need_w, need_h = int(W * 1.15), int(H * 1.15)
+    for q in [query] + [w for w in must if " " not in w]:
+        url = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode({
+            "action": "query", "format": "json", "generator": "search", "gsrnamespace": 6, "gsrlimit": 40,
+            "gsrsearch": f"filetype:bitmap {q}", "prop": "imageinfo", "iiprop": "url|size|extmetadata|mime"})
+        pages = None
+        for attempt in range(3):
+            try:
+                time.sleep(1.5)
+                with urllib.request.urlopen(urllib.request.Request(url, headers=COMMONS_UA), timeout=60) as r:
+                    pages = json.load(r).get("query", {}).get("pages", {})
+                break
+            except urllib.error.HTTPError as e:
+                if e.code == 429: time.sleep(int(e.headers.get("Retry-After", "10") or 10) + 2); continue
+                print(f"  ! Commons arama hatasi ({q}): {e}"); break
+        if pages is None: continue
+        for pg in sorted(pages.values(), key=lambda x: x.get("index", 0)):
+            ii = (pg.get("imageinfo") or [{}])[0]; md = ii.get("extmetadata", {})
+            cid = "c_" + str(pg["pageid"])
+            if cid in used or cid in BAN or ii.get("mime") not in ("image/jpeg", "image/png"): continue
+            lic = (md.get("LicenseShortName", {}).get("value") or "").lower()
+            if "sa" in lic.split() or "by-sa" in lic or not any(k in lic for k in OK_LICENSES): continue
+            text = " ".join([pg.get("title", ""), _strip_html(md.get("ImageDescription", {}).get("value")),
+                             _strip_html(md.get("Categories", {}).get("value"))])
+            if not tag_ok(text, must, also): continue
+            w, h = ii.get("width", 0), ii.get("height", 0)
+            if mode == "long" and not (w >= h and w >= need_w and h >= need_h): continue
+            if mode == "short" and not (w >= need_w and h >= need_h): continue
+            path = os.path.join(workdir, f"{cid}.jpg")
+            if not (os.path.exists(path) and os.path.getsize(path) > 0):
+                for attempt in range(3):
+                    try:
+                        time.sleep(1.5)
+                        with urllib.request.urlopen(urllib.request.Request(ii["url"], headers=COMMONS_UA), timeout=180) as r, open(path, "wb") as f:
+                            shutil.copyfileobj(r, f)
+                        break
+                    except urllib.error.HTTPError as e:
+                        if e.code == 429: time.sleep(int(e.headers.get("Retry-After", "10") or 10) + 2); continue
+                        raise
+                else:
+                    continue
+            pw, ph = probe_size(path)
+            if pw >= need_w and ph >= need_h:
+                used.add(cid)
+                artist = _strip_html(md.get("Artist", {}).get("value")) or "Wikimedia Commons"
+                return {"path": path, "id": cid, "source": ii.get("descriptionurl"), "size": f"{pw}x{ph}",
+                        "user": f"{artist[:60]} ({md.get('LicenseShortName', {}).get('value', '')}, Wikimedia Commons)",
+                        "duration": 0, "query": q, "tags": text[:120], "photo": True}
+    return None
 
 UNSPLASH_OFF = False
 _unsplash_cache = {}
