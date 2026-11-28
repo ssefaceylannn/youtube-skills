@@ -1,0 +1,25 @@
+{
+ "_not": "Gizli bilgi YOK. Anahtarlar ortam ayarlarındaki Network secrets'ta durur, burada değil.",
+ "voice": {
+  "provider": "elevenlabs",
+  "voice_id": "85G6BQYFlxItaZWA0wr3",
+  "voice_name": "Sefa",
+  "model_id": "eleven_multilingual_v2",
+  "stability": 0.5,
+  "similarity_boost": 0.8,
+  "pitch_semitones": 1.5,
+  "pitch_filter": "rubberband=pitch={ratio}:pitchq=quality"
+ },
+ "language": "tr",
+ "channel": {
+  "faceless": true,
+  "formats": ["long", "shorts"],
+  "shorts_from_long_audio": true,
+  "niche": null
+ },
+ "visuals": {
+  "image_provider": "gemini",
+  "image_model": "gemini-3.1-flash-image",
+  "stock_provider": null
+ }
+}
