@@ -26,7 +26,8 @@ BAD_TAGS = ("ai generated", "generated", "photorealistic", "3d", "animation", "a
             "enclosure", "captive", "aquarium", "pool", "summer", "spring flowers", "blossom", "cherry", "beach",
             "bee", "honey", "pet", "dog", "cat", "hand", "feeding", "street", "city", "lantern", "fairy lights",
             "string lights", "game", "logo", "text", "template", "abstract", "smoke", "ink", "flowers", "flower",
-            "plum", "houses", "streets", "hiking", "man", "woman", "people", "person", "human", "snowman", "holidays")
+            "plum", "houses", "streets", "hiking", "man", "woman", "people", "person", "human", "snowman", "holidays",
+            "sculpture", "statue", "figurine", "horse", "autumn", "green grass", "collar", "bell", "sled", "carrot")
 BAN = set()
 TITLE_FONT = "Montserrat"
 GRADE = "eq=contrast=1.06:saturation=0.9:gamma=0.98,colorbalance=bs=0.05:bm=0.03:rs=-0.02,vignette=PI/5"
