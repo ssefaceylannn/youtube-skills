@@ -30,11 +30,17 @@
   "why": "Pixabay kapsamı (2026-11): okyanus 14.210, hayvanlar 11.067, uzay 9.009 stok video"
  },
  "visuals": {
-  "image_provider": "pixabay",
+  "image_provider": null,
   "image_model": null,
   "stock_provider": "pixabay",
-  "order": "Önce Pixabay stok video; yoksa Pixabay fotoğraf/çizim + yakınlaştırma-kaydırma hareketi",
-  "optional_generator": "Cloudflare Workers AI (ücretsiz günlük kota) - ileride, istenirse"
+  "order": "Yalnızca Pixabay video. Shorts için doğal dikey ≥1080×1920 ya da 4K yatay.",
+  "optional_generator": "Cloudflare Workers AI (ücretsiz günlük kota) - ileride, istenirse",
+  "min_resolution": {
+   "long": "1920x1080",
+   "shorts": "1080x1920",
+   "rule": "Altı kabul edilmez, büyütme yapılmaz"
+  },
+  "photos": "Kapalı: Pixabay standart API fotoğrafları en fazla 1280 px"
  },
  "keys": {
   "elevenlabs": "ortam Network secrets (xi-api-key)",

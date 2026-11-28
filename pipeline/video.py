@@ -15,7 +15,8 @@ plan.json:
 Adimlar ve ciktilar:
   1. ses      Her sahne ElevenLabs ile seslendirilir (kelime zamanlariyla), +perde ayari uygulanir.
               Ses, metnin ozetiyle onbellege alinir: ayni metin ikinci kez para harcamaz.
-  2. gorsel   Her sahneye Pixabay'den klip (yoksa fotograf/cizim + yakinlastirma) bulunur.
+  2. gorsel   Her sahneye Pixabay'den video: uzun icin >=1920x1080, Shorts icin >=1080x1920.
+              Fotograf kullanilmaz (Pixabay API'de en fazla 1280 px). Asla buyutulmez.
               Ayni klip bir videoda iki kez kullanilmaz.
   3. kurgu    Sahneler kesilir, altyazi basilir, birlestirilir -> uzun.mp4 + uzun.srt
   4. shorts   Secilen sahnelerin AYNI sesinden dikey Shorts -> shorts_1.mp4 ...  (ek ses harcamaz)
@@ -159,36 +160,51 @@ def pixabay_key():
         sys.exit("PIXABAY_API_KEY yok: ortam degiskenine ya da ~/.config/yt/pixabay_key dosyasina ekleyin")
     return k
 
-def find_visual(query, need, used, workdir):
-    """Pixabay: once video, yoksa fotograf/cizim. Doner: dict(kind, path, source, id)"""
+# Kanal kurali: kaynak goruntu en az 1920x1080 (yatay) / 1080x1920 (dikey). Asla buyutulmez.
+# Pixabay fotograflari standart API'de en fazla 1280 px geldigi icin KULLANILMAZ; yalnizca video.
+LONG_MIN = (1920, 1080)
+SHORT_MIN = (1080, 1920)
+
+def fits(w, h, mode):
+    if not w or not h: return False
+    if mode == "long":   # yatay, kirpmadan once en az 1920x1080
+        return w >= h and w >= LONG_MIN[0] and h >= LONG_MIN[1]
+    # shorts: dogal dikey en az 1080x1920, ya da yataydan 9:16 kesit en az 1080x1920 (yani h >= 1920)
+    if h > w: return w >= SHORT_MIN[0] and h >= SHORT_MIN[1]
+    return h >= SHORT_MIN[1] and h * 9 / 16 >= SHORT_MIN[0]
+
+def probe_size(path):
+    w, h = run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                "stream=width,height", "-of", "csv=p=0:s=x", path]).strip().split("x")[:2]
+    return int(w), int(h)
+
+def find_visual(query, need, used, workdir, mode="long"):
+    """Pixabay video, kalite kuralina uyan. Bulamazsa sorguyu sadelestirerek tekrar dener."""
     k = pixabay_key()
-    q = urllib.parse.quote_plus(query)
-    try:
-        d = http_json(f"https://pixabay.com/api/videos/?key={k}&q={q}&per_page=30&safesearch=true")
-        hits = [h for h in d.get("hits", []) if h["id"] not in used]
-        # tercihen sahneyi tek basina dolduracak kadar uzun, yatay, en az 1280 genislikte
-        def pick(h):
-            v = h["videos"].get("large") or h["videos"].get("medium")
-            return v if v and v.get("url") and v["width"] >= 1280 and v["width"] >= v["height"] else None
-        good = [h for h in hits if pick(h)]
-        good.sort(key=lambda h: (h["duration"] < need, -h.get("likes", 0)))
-        if good:
-            h = good[0]; v = pick(h)
-            path = download(v["url"], os.path.join(workdir, f"pv_{h['id']}.mp4"))
-            used.add(h["id"])
-            return {"kind": "video", "path": path, "id": h["id"], "source": h["pageURL"], "user": h["user"]}
-    except Exception as e:
-        print(f"  ! video arama hatasi ({query}): {e}")
-    for itype in ("photo", "illustration"):
-        d = http_json(f"https://pixabay.com/api/?key={k}&q={q}&image_type={itype}"
-                      f"&orientation=horizontal&min_width=1920&per_page=30&safesearch=true")
-        hits = [h for h in d.get("hits", []) if h["id"] not in used]
-        if hits:
-            h = hits[0]
-            path = download(h["largeImageURL"], os.path.join(workdir, f"pi_{h['id']}.jpg"))
-            used.add(h["id"])
-            return {"kind": "image", "path": path, "id": h["id"], "source": h["pageURL"], "user": h["user"]}
-    raise RuntimeError(f"Pixabay'de '{query}' icin hic gorsel bulunamadi - sahnenin query'sini degistirin")
+    words = query.split()
+    tries = [query] + ([" ".join(words[:2])] if len(words) > 2 else []) + ([words[0]] if len(words) > 1 else [])
+    for q0 in tries:
+        q = urllib.parse.quote_plus(q0)
+        d = http_json(f"https://pixabay.com/api/videos/?key={k}&q={q}&per_page=100&safesearch=true")
+        cands = []
+        for h in d.get("hits", []):
+            if h["id"] in used: continue
+            for size in ("large", "medium"):
+                v = h["videos"].get(size) or {}
+                if v.get("url") and fits(v.get("width"), v.get("height"), mode):
+                    cands.append((h, v)); break
+        # shorts: dogal dikey klipler once; sonra yeterince uzun olanlar; sonra begeni
+        cands.sort(key=lambda hv: (mode == "short" and hv[1]["height"] <= hv[1]["width"],
+                                   hv[0]["duration"] < need, -hv[0].get("likes", 0)))
+        for h, v in cands[:3]:
+            path = download(v["url"], os.path.join(workdir, f"pv_{h['id']}_{v['width']}x{v['height']}.mp4"))
+            w, hh = probe_size(path)          # API'nin soyledigine guvenme, dosyayi olc
+            if fits(w, hh, mode):
+                used.add(h["id"])
+                return {"kind": "video", "path": path, "id": h["id"], "source": h["pageURL"],
+                        "user": h["user"], "size": f"{w}x{hh}", "query": q0}
+    lim = "1920x1080 yatay" if mode == "long" else "1080x1920 dikey (ya da 4K yatay)"
+    raise RuntimeError(f"Pixabay'de '{query}' icin en az {lim} video bulunamadi - sahnenin query'sini degistirin")
 
 # ---------------------------------------------------------------- 3. kurgu
 
@@ -243,6 +259,7 @@ def scene_clip(vis, dur, w, h, out):
         run(["ffmpeg", "-v", "error", "-y", "-stream_loop", "-1", "-i", vis["path"], "-t", f"{dur:.3f}",
              "-vf", vf, "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", out])
     else:
+        raise RuntimeError("Fotoğraf kullanımı kapalı: kanal kuralı gereği yalnızca ≥1080p video")
         frames = max(1, int(math.ceil(dur * fps)))
         zin = random.choice([True, False])
         z = f"'min(1+0.12*on/{frames},1.12)'" if zin else f"'max(1.12-0.12*on/{frames},1)'"
@@ -260,7 +277,8 @@ def assemble(scene_ids, scenes, w, h, vertical, out_mp4, out_srt, workdir, tag):
     for i in scene_ids:
         sc = scenes[i]
         dur = sc["audio_dur"] + pad
-        clip = scene_clip(sc["visual"], dur, w, h, os.path.join(workdir, f"{tag}_s{i:02d}.mp4"))
+        vis = sc["visual_v"] if vertical else sc["visual"]
+        clip = scene_clip(vis, dur, w, h, os.path.join(workdir, f"{tag}_s{i:02d}.mp4"))
         parts.append(clip)
         a = os.path.join(workdir, f"{tag}_a{i:02d}.wav")
         run(["ffmpeg", "-v", "error", "-y", "-i", sc["audio"], "-af", f"apad=pad_dur={pad}",
@@ -316,10 +334,14 @@ def main():
 
         st.begin("visuals", "Görseller (Pixabay)")
         used = set()
-        for sc in scenes:
-            sc["visual"] = find_visual(sc["query"], sc["audio_dur"], used, work)
-        nv = sum(1 for s in scenes if s["visual"]["kind"] == "video")
-        st.end(f"{nv} stok video, {len(scenes) - nv} görsel")
+        short_ids = {i for sh in plan.get("shorts", []) for i in sh["scenes"]}
+        for i, sc in enumerate(scenes):
+            if only != "shorts":
+                sc["visual"] = find_visual(sc["query"], sc["audio_dur"], used, work, "long")
+            if i in short_ids and only != "long":
+                sc["visual_v"] = find_visual(sc.get("query_v", sc["query"]), sc["audio_dur"], used, work, "short")
+        nl = sum(1 for s in scenes if "visual" in s); nv = sum(1 for s in scenes if "visual_v" in s)
+        st.end(f"{nl} yatay klip (≥1920×1080), {nv} dikey klip (≥1080×1920)")
 
         if only != "shorts":
             st.begin("edit", "Kurgu: uzun video (16:9)", "yt-edit")
@@ -338,10 +360,12 @@ def main():
                 st.end(f"shorts_{n}.mp4 - {S:.0f} sn" + ("  (60 sn üstü!)" if S > 60 else ""))
                 report["shorts"].append({"file": f"shorts_{n}.mp4", "title": sh.get("title"), "seconds": round(S, 1)})
 
+        pick = lambda v: {k: v[k] for k in ("id", "source", "user", "size")} if v else None
         report["scenes"] = [{"text": s["text"], "query": s["query"], "seconds": round(s["audio_dur"], 2),
-                             "visual": {k: s["visual"][k] for k in ("kind", "id", "source", "user")}}
+                             "visual": pick(s.get("visual")), "visual_vertical": pick(s.get("visual_v"))}
                             for s in scenes]
-        report["credits"] = sorted({f"{s['visual']['user']} (Pixabay) {s['visual']['source']}" for s in scenes})
+        report["credits"] = sorted({f"{v['user']} (Pixabay) {v['source']}" for s in scenes
+                                    for v in (s.get("visual"), s.get("visual_v")) if v})
         report["characters_spent"] = spent
         json.dump(report, open(os.path.join(out, "rapor.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         st.close(True)
