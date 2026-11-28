@@ -1,0 +1,796 @@
+{
+ "id": "001-kis",
+ "title_working": "-40°C'de hayatta kalmak",
+ "hook_formula": "Soru (The Question)",
+ "pause_after_chapter": 2.5,
+ "chapters": [
+  {
+   "title": "Giriş",
+   "scenes": [
+    {
+     "text": "Bir sincabın vücut ısısı eksi iki virgül dokuz dereceye iniyor, ve donmuyor.",
+     "query": "squirrel snow",
+     "must": [
+      "squirrel"
+     ]
+    },
+    {
+     "text": "Sen otuz beş derecenin altına indiğinde, hayatını kaybetme riskine girersin. Peki o nasıl yaşıyor?",
+     "query": "frost winter",
+     "must": [
+      "frost",
+      "winter",
+      "snow"
+     ]
+    },
+    {
+     "text": "Bu videoda termometreyi adım adım aşağı indireceğiz. Sıfırdan başlayıp eksi ellinin altına kadar.",
+     "query": "frozen forest",
+     "must": [
+      "winter",
+      "snow",
+      "frozen"
+     ]
+    },
+    {
+     "text": "Her derecede bir hayvan, ve onun soğukla baş etmek için bulduğu yol.",
+     "query": "snowy owl",
+     "must": [
+      "owl"
+     ]
+    },
+    {
+     "text": "En sonda da o sincaba geri döneceğiz, çünkü onun yöntemi hepsinden tuhaf.",
+     "query": "squirrel winter",
+     "must": [
+      "squirrel"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Sıfır derece: Karın altındaki dünya",
+   "scenes": [
+    {
+     "text": "Önce karın altına bakalım.",
+     "query": "snow ground forest",
+     "must": [
+      "snow"
+     ]
+    },
+    {
+     "text": "Kar, içinde bolca hava tutan bir örtü. Ve hava, ısıyı kötü iletir.",
+     "query": "snowfall forest",
+     "must": [
+      "snow"
+     ]
+    },
+    {
+     "text": "Kar yeterince kalınsa, yaklaşık on beş santimetreyi geçince, altındaki boşluk çoğu zaman sıfır dereceye yakın kalır. Yukarıda hava çok daha soğukken bile.",
+     "query": "deep snow",
+     "must": [
+      "snow"
+     ]
+    },
+    {
+     "text": "Bilim insanları bu katmana karın altı bölgesi diyor. Fareler, tarla fareleri ve sivri fareler kışı orada, tüneller açarak geçiriyor.",
+     "query": "mouse snow",
+     "must": [
+      "mouse",
+      "snow"
+     ]
+    },
+    {
+     "text": "Ama bu sıcak saklanma yerinin bir sorunu var. Yukarıda biri dinliyor.",
+     "query": "red fox snow",
+     "must": [
+      "fox"
+     ],
+     "query_v": "fox snow"
+    },
+    {
+     "text": "Kızıl tilki, karın altında kıpırdayan bir fareyi görmeden, sadece sesinden bulabiliyor.",
+     "query": "fox hunting snow",
+     "must": [
+      "fox"
+     ],
+     "query_v": "fox winter"
+    },
+    {
+     "text": "Sonra havaya sıçrıyor, ve burnunu kara gömerek aşağı dalıyor.",
+     "query": "fox jump snow",
+     "must": [
+      "fox"
+     ],
+     "query_v": "fox jump"
+    },
+    {
+     "text": "Çekya'da yapılan bir çalışmada araştırmacılar, seksen dört tilkinin altı yüze yakın atlayışını kaydetti.",
+     "query": "fox wildlife winter",
+     "must": [
+      "fox"
+     ],
+     "query_v": "fox animal"
+    },
+    {
+     "text": "Tilkiler en çok kuzeydoğu yönüne atladığında avı yakalıyordu. Başka yönlerde başarı çok daha düşüktü.",
+     "query": "fox field",
+     "must": [
+      "fox"
+     ],
+     "query_v": "red fox"
+    },
+    {
+     "text": "Araştırmacıların fikri şu: tilki, Dünya'nın manyetik alanını bir tür mesafe ölçer gibi kullanıyor olabilir. Ama bu henüz kanıtlanmış değil.",
+     "query": "fox portrait",
+     "must": [
+      "fox"
+     ],
+     "query_v": "fox nature"
+    }
+   ]
+  },
+  {
+   "title": "Kalbi duran kurbağa",
+   "scenes": [
+    {
+     "text": "Şimdi biraz daha soğuyalım. Su donmaya başlıyor.",
+     "query": "frozen pond",
+     "must": [
+      "frozen",
+      "ice",
+      "pond"
+     ]
+    },
+    {
+     "text": "Kuzey Amerika ormanlarında yaşayan orman kurbağası, kışı yaprakların altında geçiriyor.",
+     "query": "frost leaves",
+     "must": [
+      "frost",
+      "leaf",
+      "leaves",
+      "ice"
+     ],
+     "query_v": "frost leaf"
+    },
+    {
+     "text": "Hava soğuyunca ne yapıyor, biliyor musun? Hiçbir şey. Donmasına izin veriyor.",
+     "query": "ice crystals",
+     "must": [
+      "ice",
+      "frost",
+      "frozen"
+     ],
+     "query_v": "ice frost"
+    },
+    {
+     "text": "Vücudundaki suyun büyük kısmı buza dönüyor. Kalbi duruyor. Nefes almıyor. Beyninde ölçülebilir bir hareket kalmıyor.",
+     "query": "frozen water",
+     "must": [
+      "ice",
+      "frozen"
+     ],
+     "query_v": "frozen"
+    },
+    {
+     "text": "Onu koruyan şey şeker. Donmaya başlarken vücudu, hücrelerine bol miktarda glikoz dolduruyor.",
+     "query": "ice macro",
+     "must": [
+      "ice",
+      "frost",
+      "frozen"
+     ],
+     "query_v": "ice"
+    },
+    {
+     "text": "Bu şeker, hücrelerin içinin buz tutmasını zorlaştırıyor. Buz, daha çok hücrelerin arasında kalıyor.",
+     "query": "frost crystals",
+     "must": [
+      "frost",
+      "ice",
+      "crystal"
+     ],
+     "query_v": "frost"
+    },
+    {
+     "text": "Alaska'daki araştırmalarda, doğal ortamında donan kurbağaların bazı dokularında, laboratuvarda dondurulanlara göre on kattan fazla glikoz bulundu.",
+     "query": "winter forest snow",
+     "must": [
+      "winter",
+      "snow",
+      "forest"
+     ],
+     "query_v": "winter forest"
+    },
+    {
+     "text": "Bahar gelip toprak ısındığında, kalp kendiliğinden yeniden atmaya başlıyor. Kurbağa yaklaşık iki gün içinde normal hayatına dönüyor.",
+     "query": "frog",
+     "must": [
+      "frog"
+     ],
+     "query_v": "frog"
+    }
+   ]
+  },
+  {
+   "title": "Bütün gece titreyen kuş",
+   "scenes": [
+    {
+     "text": "Kurbağanın yolu donmak. Küçük kuşların yolu ise tam tersi: hiç durmamak.",
+     "query": "bird winter snow",
+     "must": [
+      "bird"
+     ]
+    },
+    {
+     "text": "Kuzey Amerika'daki kara başlı baştankara, kış gününde biriktirdiği yağı, gece hayatta kalmak için yakıyor.",
+     "query": "chickadee",
+     "must": [
+      "chickadee"
+     ]
+    },
+    {
+     "text": "Bir çalışmaya göre akşam vücudunun yaklaşık yüzde yedisi yağ. Sabaha bu oran yüzde üçe iniyor.",
+     "query": "chickadee snow",
+     "must": [
+      "chickadee",
+      "tit"
+     ]
+    },
+    {
+     "text": "Gece boyunca titriyor. Kasları durmadan kasılıp gevşeyerek ısı üretiyor.",
+     "query": "tit bird snow",
+     "must": [
+      "tit",
+      "chickadee"
+     ]
+    },
+    {
+     "text": "Bir de vücut ısısını bilerek birkaç derece düşürüyor. Dışarıyla arasındaki fark azalınca, daha az ısı kaybediyor.",
+     "query": "bird snow branch",
+     "must": [
+      "bird"
+     ]
+    },
+    {
+     "text": "Bu kontrollü soğuma, donma noktasında saatlik enerji harcamasının dörtte birine yakınını kurtarabiliyor.",
+     "query": "winter night snow",
+     "must": [
+      "winter",
+      "snow",
+      "night"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ayakkabı giyen baykuş",
+   "scenes": [
+    {
+     "text": "Bir kuş daha var ki, soğuğa bambaşka bir cevap vermiş.",
+     "query": "snowy owl",
+     "must": [
+      "owl"
+     ]
+    },
+    {
+     "text": "Kar baykuşu. Çoğu kuşun bacakları çıplaktır. Onunkiler ise parmaklarının ucuna kadar tüyle kaplı.",
+     "query": "snowy owl snow",
+     "must": [
+      "owl"
+     ]
+    },
+    {
+     "text": "Bu tüyler ayaklarından ısı kaçmasını engelliyor, yumuşak karın üstünde de bir kar ayakkabısı gibi çalışıyor.",
+     "query": "owl white",
+     "must": [
+      "owl"
+     ]
+    },
+    {
+     "text": "Bütün vücudu kalın tüylerle örtülü. Bu tüyler hem rüzgârı kesiyor, hem de bir kuş tüyü mont gibi sıcak tutuyor.",
+     "query": "snow owl",
+     "must": [
+      "owl"
+     ]
+    },
+    {
+     "text": "Tüylerinin ağırlığı yüzünden, yaklaşık iki kiloya varan ağırlığıyla Kuzey Amerika'nın en ağır baykuşu sayılıyor.",
+     "query": "owl flying",
+     "must": [
+      "owl"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Gözlerinin rengi değişen geyik",
+   "scenes": [
+    {
+     "text": "Daha kuzeye gidelim. Burada kışın asıl sorunu sadece soğuk değil. Karanlık.",
+     "query": "reindeer snow",
+     "must": [
+      "reindeer"
+     ]
+    },
+    {
+     "text": "Kuzey Kutup Dairesi'nin içinde, kışın ortasında güneş günlerce ufkun üzerine çıkmıyor.",
+     "query": "polar night aurora",
+     "must": [
+      "aurora",
+      "northern lights",
+      "night"
+     ],
+     "query_v": "aurora"
+    },
+    {
+     "text": "Ren geyiklerinin gözünün arkasında, ışığı geri yansıtan bir tabaka var. Gece bir hayvanın gözü fenerle parladığında gördüğün şey bu.",
+     "query": "reindeer",
+     "must": [
+      "reindeer"
+     ],
+     "query_v": "reindeer"
+    },
+    {
+     "text": "Yazın bu tabaka altın rengi. Kışın maviye dönüyor.",
+     "query": "reindeer winter",
+     "must": [
+      "reindeer"
+     ],
+     "query_v": "reindeer winter"
+    },
+    {
+     "text": "Mavi tabaka ışığın daha azını dışarı yansıtıyor, daha fazlasını gözün içinde tutuyor.",
+     "query": "reindeer herd snow",
+     "must": [
+      "reindeer"
+     ],
+     "query_v": "reindeer snow"
+    },
+    {
+     "text": "Araştırmacılara göre kış gözü, yaz gözüne kıyasla ışığa en az bin kat daha duyarlı.",
+     "query": "reindeer close",
+     "must": [
+      "reindeer"
+     ],
+     "query_v": "reindeer herd"
+    },
+    {
+     "text": "Bu değişimin, gözün içindeki basıncın artmasıyla ilgili olduğu düşünülüyor. Ama tam olarak nasıl olduğu hâlâ tartışılıyor.",
+     "query": "northern lights",
+     "must": [
+      "aurora",
+      "northern lights"
+     ],
+     "query_v": "northern lights"
+    }
+   ]
+  },
+  {
+   "title": "Soğuktan değil kardan korkan geyik",
+   "scenes": [
+    {
+     "text": "Ama her hayvan için asıl düşman soğuğun kendisi değil.",
+     "query": "deer snow",
+     "must": [
+      "deer"
+     ]
+    },
+    {
+     "text": "Minnesota'daki yaban hayatı uzmanlarına göre beyaz kuyruklu geyik için derin kar, düşük sıcaklıktan çok daha tehlikeli.",
+     "query": "deer winter",
+     "must": [
+      "deer"
+     ]
+    },
+    {
+     "text": "Çünkü derin karda yürümek, yazdan biriktirdiği yağı çok daha hızlı tüketiyor.",
+     "query": "deer walking snow",
+     "must": [
+      "deer"
+     ]
+    },
+    {
+     "text": "Kar derinleşince geyikler iğne yapraklı ağaçların altına, karın daha ince olduğu yerlere toplanıyor.",
+     "query": "deer forest winter",
+     "must": [
+      "deer"
+     ]
+    },
+    {
+     "text": "Bu kışlama yerlerinin nerede olduğunu ve oraya giden yolları, nesilden nesile öğrenerek aktardıkları düşünülüyor.",
+     "query": "deer herd snow",
+     "must": [
+      "deer"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Buzun üstünde çıplak ayak",
+   "scenes": [
+    {
+     "text": "Şimdi buzun üstünde yürüyen bir kurda bak.",
+     "query": "wolf snow",
+     "must": [
+      "wolf"
+     ]
+    },
+    {
+     "text": "Patileri çıplak. Sürekli karla, buzla temas ediyor. Neden donmuyor?",
+     "query": "wolf walking snow",
+     "must": [
+      "wolf"
+     ]
+    },
+    {
+     "text": "Cevap, bacaklarındaki damarların dizilişinde. Sıcak kanı aşağı taşıyan atardamarlar, soğuk kanı yukarı taşıyan toplardamarların hemen yanından geçiyor.",
+     "query": "wolf winter",
+     "must": [
+      "wolf"
+     ]
+    },
+    {
+     "text": "Aşağı inen sıcak kan, ısısını yukarı çıkan soğuk kana veriyor. Böylece ısı gövdede kalıyor, patiye çok azı ulaşıyor.",
+     "query": "wolf pack",
+     "must": [
+      "wolf"
+     ]
+    },
+    {
+     "text": "Pati soğuk kalıyor, ama dokunun zarar göreceği noktanın hemen üstünde.",
+     "query": "wolf forest",
+     "must": [
+      "wolf"
+     ]
+    },
+    {
+     "text": "Aynı sistem kutup tilkilerinde de var. Kutup tilkisinin kış kürkü, memeliler arasında en iyi yalıtım sağlayanlardan biri sayılıyor.",
+     "query": "arctic fox",
+     "must": [
+      "arctic fox",
+      "white fox"
+     ]
+    },
+    {
+     "text": "Kışın kürkünün kalınlığı, yaza göre yaklaşık iki buçuk katına çıkıyor.",
+     "query": "arctic fox snow",
+     "must": [
+      "arctic fox",
+      "white fox"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Isınmaktan korkan ayı",
+   "scenes": [
+    {
+     "text": "Şimdi bir sürpriz. Kutup ayısı.",
+     "query": "polar bear",
+     "must": [
+      "polar bear",
+      "ice bear",
+      "icebear"
+     ]
+    },
+    {
+     "text": "Onu beyaz sanıyorsun, ama kıllarında renk maddesi yok. Kılları renksiz, derisi ise siyah.",
+     "query": "polar bear snow",
+     "must": [
+      "polar bear",
+      "ice bear",
+      "icebear"
+     ]
+    },
+    {
+     "text": "Dış kılları içi boş. Bu yapı ışığı dağıtıyor, o yüzden ayı bize beyaz görünüyor.",
+     "query": "polar bear walking",
+     "must": [
+      "polar bear",
+      "ice bear",
+      "icebear"
+     ]
+    },
+    {
+     "text": "Kürkün altında ise kalınlığı on bir santimetreye varabilen bir yağ tabakası var. Buzlu suda bile onu sıcak tutuyor.",
+     "query": "polar bear water",
+     "must": [
+      "polar bear",
+      "ice bear",
+      "icebear"
+     ]
+    },
+    {
+     "text": "Peki bu kadar iyi yalıtılmış bir hayvanın sorunu ne? Isınmak.",
+     "query": "polar bear ice",
+     "must": [
+      "polar bear",
+      "ice bear",
+      "icebear"
+     ]
+    },
+    {
+     "text": "Koşan bir kutup ayısı çabucak aşırı ısınabiliyor. Serinlemek için suya giriyor ya da karda yuvarlanıyor.",
+     "query": "polar bear arctic",
+     "must": [
+      "polar bear",
+      "ice bear",
+      "icebear"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Eksi kırk: Fırtınaya dönen bizon",
+   "scenes": [
+    {
+     "text": "Ve geldik başlıktaki sayıya. Eksi kırk.",
+     "query": "blizzard",
+     "must": [
+      "blizzard",
+      "snowfall",
+      "snow"
+     ]
+    },
+    {
+     "text": "Eksi kırk, Selsiyus ile Fahrenhaytın aynı sayıyı gösterdiği tek sıcaklık.",
+     "query": "snowstorm",
+     "must": [
+      "snow",
+      "winter",
+      "cold"
+     ]
+    },
+    {
+     "text": "Alaska'nın Fairbanks şehrinde, son yüzyılın kayıtlarına göre aralık ayında eksi kırkın altına inen geceler, sıfırın üstüne çıkan günlerden daha sık.",
+     "query": "snow night",
+     "must": [
+      "snow",
+      "winter"
+     ]
+    },
+    {
+     "text": "Bu soğukta bir bizon sürüsü, fırtına yaklaşırken kaçmıyor. Yüzünü rüzgâra dönüyor ve bekliyor.",
+     "query": "bison snow",
+     "must": [
+      "bison",
+      "buffalo"
+     ]
+    },
+    {
+     "text": "Yellowstone'daki eğitimcilere göre bizonun kış postunda, santimetrekareye yaklaşık üç bin kıl düşüyor.",
+     "query": "bison winter",
+     "must": [
+      "bison",
+      "buffalo"
+     ]
+    },
+    {
+     "text": "Post öyle iyi yalıtıyor ki, sırtına yağan karın erimediği söylenir. Isı içeride kalıyor.",
+     "query": "bison herd snow",
+     "must": [
+      "bison",
+      "buffalo"
+     ]
+    },
+    {
+     "text": "Karın altındaki otlara ulaşmak için de başını bir kürek gibi iki yana sallıyor, karı süpürüyor.",
+     "query": "bison grazing snow",
+     "must": [
+      "bison",
+      "buffalo"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Eksi elli: Dört ay aç bekleyen babalar",
+   "scenes": [
+    {
+     "text": "Şimdi Dünya'nın öbür ucuna, Antarktika'ya gidelim.",
+     "query": "antarctica ice",
+     "must": [
+      "antarctica",
+      "ice",
+      "glacier",
+      "iceberg"
+     ]
+    },
+    {
+     "text": "Kışın burada geceler eksi elliye kadar inebiliyor, rüzgâr saatte yüz yetmiş kilometreyi aşabiliyor.",
+     "query": "iceberg",
+     "must": [
+      "ice",
+      "glacier",
+      "iceberg"
+     ]
+    },
+    {
+     "text": "İmparator penguenler tam bu mevsimde yumurtluyor. Dişi yumurtayı erkeğe bırakıp beslenmek için denize gidiyor.",
+     "query": "emperor penguin",
+     "must": [
+      "penguin"
+     ]
+    },
+    {
+     "text": "Erkek, yumurtayı ayaklarının üstünde, karnındaki deri kıvrımının altında tutuyor.",
+     "query": "penguin snow",
+     "must": [
+      "penguin"
+     ]
+    },
+    {
+     "text": "Ve hiç yemek yemeden bekliyor. Yavru çıkana kadar yaklaşık dört ay aç kalıyor, vücut ağırlığının neredeyse yarısını kaybediyor.",
+     "query": "penguin colony",
+     "must": [
+      "penguin"
+     ]
+    },
+    {
+     "text": "Hayatta kalmalarının yolu birbirlerine sokulmak. Penguenler sıkı bir küme oluşturuyor.",
+     "query": "penguins group",
+     "must": [
+      "penguin"
+     ]
+    },
+    {
+     "text": "Bir çalışmada, dışarısı ortalama eksi on yediyken kümenin içinde sıcaklığın sıfırın üstüne çıktığı ölçüldü. Kümelenmek ısı kaybını yarıya kadar azaltabiliyor.",
+     "query": "penguin ice",
+     "must": [
+      "penguin"
+     ]
+    },
+    {
+     "text": "Ve kimse hep dışarıda kalmıyor. Rüzgâra bakan kenardakiler yavaşça kümenin yanından dolaşıp, rüzgâr almayan tarafa geçiyor.",
+     "query": "penguins walking",
+     "must": [
+      "penguin"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Eksi iki virgül dokuz: Donmayan sincap",
+   "scenes": [
+    {
+     "text": "Şimdi başta sana söz verdiğim sincaba dönelim.",
+     "query": "ground squirrel",
+     "must": [
+      "squirrel"
+     ]
+    },
+    {
+     "text": "Arktik yer sincabı, kışı yerin altındaki yuvasında, kış uykusunda geçiriyor.",
+     "query": "squirrel burrow",
+     "must": [
+      "squirrel"
+     ],
+     "query_v": "squirrel"
+    },
+    {
+     "text": "Bilim insanları, uyuyan sincapların vücuduna küçük sıcaklık vericileri yerleştirip ölçüm yaptı.",
+     "query": "squirrel nature",
+     "must": [
+      "squirrel"
+     ],
+     "query_v": "squirrel nature"
+    },
+    {
+     "text": "Bin dokuz yüz seksen dokuzda yayımlanan çalışmada, bir sincabın iç vücut ısısı eksi iki virgül dokuz dereceye kadar indi. Bu, bir memelide ölçülen en düşük vücut sıcaklığı.",
+     "query": "squirrel winter",
+     "must": [
+      "squirrel"
+     ],
+     "query_v": "squirrel winter"
+    },
+    {
+     "text": "Ve kurbağanın aksine, sincap donmuyor. Kanında antifriz gibi çalışan bir madde de bulunamadı.",
+     "query": "squirrel snow",
+     "must": [
+      "squirrel"
+     ],
+     "query_v": "squirrel snow"
+    },
+    {
+     "text": "Araştırmacılara göre vücut sıvıları aşırı soğuma denen bir durumda kalıyor. Donma noktasının altındalar, ama buza dönüşmüyorlar.",
+     "query": "frost morning",
+     "must": [
+      "frost",
+      "ice",
+      "winter"
+     ],
+     "query_v": "frost"
+    },
+    {
+     "text": "Bahar geldiğinde, sincap bu halden kendi kendine uyanıyor.",
+     "query": "snow melting spring",
+     "must": [
+      "snow",
+      "melt",
+      "spring"
+     ],
+     "query_v": "snow melt"
+    }
+   ]
+  },
+  {
+   "title": "Kapanış",
+   "scenes": [
+    {
+     "text": "Kurbağa donmayı seçiyor. Baştankara bütün gece titriyor. Penguen dört ay bekliyor. Sincap ise sıfırın altında, donmadan uyuyor.",
+     "query": "sunrise snow",
+     "must": [
+      "sunrise",
+      "snow",
+      "winter"
+     ]
+    },
+    {
+     "text": "Her birinin cevabı farklı, ama soru aynı: ısıyı nasıl kaybetmeyeceksin?",
+     "query": "winter landscape",
+     "must": [
+      "winter",
+      "snow"
+     ]
+    },
+    {
+     "text": "Sence en tuhaf yöntem hangisiydi? Yorumlara yaz.",
+     "query": "snowy owl",
+     "must": [
+      "owl"
+     ]
+    }
+   ]
+  }
+ ],
+ "shorts": [
+  {
+   "title": "Kışın gözlerinin rengi değişen hayvan",
+   "chapter": 5,
+   "scenes": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "title": "Kalbi duran ama ölmeyen kurbağa",
+   "chapter": 2,
+   "scenes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7
+   ]
+  },
+  {
+   "title": "Vücut ısısı sıfırın altına inen sincap",
+   "chapter": 11,
+   "scenes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "title": "Kutup ayısının asıl sorunu soğuk değil",
+   "chapter": 8,
+   "scenes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ ]
+}
