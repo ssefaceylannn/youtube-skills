@@ -13,13 +13,22 @@
  "language": "tr",
  "channel": {
   "faceless": true,
-  "formats": ["long", "shorts"],
+  "formats": [
+   "long",
+   "shorts"
+  ],
   "shorts_from_long_audio": true,
   "niche": null
  },
  "visuals": {
   "image_provider": "gemini",
   "image_model": "gemini-3.1-flash-image",
-  "stock_provider": null
+  "stock_provider": "pixabay",
+  "order": "Önce Pixabay stok video; uygun klip yoksa Gemini görseli"
+ },
+ "keys": {
+  "elevenlabs": "ortam Network secrets (xi-api-key)",
+  "gemini": "ortam Network secrets (x-goog-api-key) ya da GEMINI_API_KEY değişkeni",
+  "pixabay": "PIXABAY_API_KEY ortam değişkeni (anahtar adreste gönderiliyor)"
  }
 }
