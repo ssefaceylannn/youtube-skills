@@ -131,8 +131,29 @@ def find_visual(query, must, need, used, workdir, mode, seed, also=None):
                 used.add(h["id"])
                 return {"path": path, "id": h["id"], "source": h["pageURL"], "user": h["user"],
                         "size": f"{w}x{hh}", "duration": ffprobe_dur(path), "query": q, "tags": h["tags"]}
+    if os.environ.get("PIXABAY_ONLY"): return None
     return (unsplash_photo(query, must, used, workdir, mode, also)
             or commons_photo(query, must, used, workdir, mode, also))
+
+def local_visual(folder, key, mode):
+    """Kullanicinin verdigi gorsel: <plan klasoru>/gorseller/<bolum>.<sahne>.(jpg|jpeg|png|webp|mp4|mov).
+    Ayni kalite kurali gecerli: video >= 1080p, foto hareket payiyla birlikte buyutmeden cerceveyi doldurmali."""
+    if not os.path.isdir(folder): return None
+    for f in sorted(os.listdir(folder)):
+        stem, ext = os.path.splitext(f)
+        if stem != key or ext.lower() not in (".jpg", ".jpeg", ".png", ".webp", ".mp4", ".mov"): continue
+        path = os.path.join(folder, f); w, h = probe_size(path)
+        if ext.lower() in (".mp4", ".mov"):
+            if fits(w, h, mode):
+                return {"path": path, "id": "local_" + key, "source": "kanal sahibi tarafından sağlandı", "user": "Kanal arşivi",
+                        "size": f"{w}x{h}", "duration": ffprobe_dur(path), "query": "yerel", "tags": "yerel"}
+        else:
+            W, H = (1920, 1080) if mode == "long" else (1080, 1920)
+            if w >= int(W * 1.15) and h >= int(H * 1.15):
+                return {"path": path, "id": "local_" + key, "source": "kanal sahibi tarafından sağlandı", "user": "Kanal arşivi",
+                        "size": f"{w}x{h}", "duration": 0, "query": "yerel", "tags": "yerel", "photo": True}
+        print(f"  ! {f}: {w}x{h} kalite kuralinin altinda, kullanilmadi")
+    return None
 
 COMMONS_UA = {"User-Agent": "yt-pipeline/2.0 (https://github.com/ssefaceylannn/youtube-skills)"}
 OK_LICENSES = ("public domain", "cc0", "pdm", "cc by 2.0", "cc by 2.5", "cc by 3.0", "cc by 4.0", "cc-by")
@@ -155,7 +176,7 @@ def commons_photo(query, must, used, workdir, mode, also=None):
                     pages = json.load(r).get("query", {}).get("pages", {})
                 break
             except urllib.error.HTTPError as e:
-                if e.code == 429: time.sleep(int(e.headers.get("Retry-After", "10") or 10) + 2); continue
+                if e.code == 429: time.sleep(min(15, int(e.headers.get("Retry-After", "10") or 10))); continue
                 print(f"  ! Commons arama hatasi ({q}): {e}"); break
         if pages is None: continue
         for pg in sorted(pages.values(), key=lambda x: x.get("index", 0)):
@@ -179,7 +200,7 @@ def commons_photo(query, must, used, workdir, mode, also=None):
                             shutil.copyfileobj(r, f)
                         break
                     except urllib.error.HTTPError as e:
-                        if e.code == 429: time.sleep(int(e.headers.get("Retry-After", "10") or 10) + 2); continue
+                        if e.code == 429: time.sleep(min(15, int(e.headers.get("Retry-After", "10") or 10))); continue
                         raise
                 else:
                     continue
@@ -391,7 +412,8 @@ def main():
         for ci, ch in enumerate(chapters):
             for si, sc in enumerate(ch["scenes"]):
                 need = len(sc["text"]) / CPS + (P if si == 0 and ci > 0 else 0) + 0.6
-                sc["visual"] = (find_visual(sc["query"], sc["must"], need, used, work, "long", f"{ci}-{si}", sc.get("also"))
+                sc["visual"] = (local_visual(os.path.join(os.path.dirname(plan_path), "gorseller"), f"{ci}.{si}", "long")
+                                or find_visual(sc["query"], sc["must"], need, used, work, "long", f"{ci}-{si}", sc.get("also"))
                                 or reuse(sc, pos, "long"))
                 if sc["visual"]: chosen.append((pos, "long", sc["visual"]))
                 else: missing.append(f"uzun {ci}.{si} '{sc['query']}'")
