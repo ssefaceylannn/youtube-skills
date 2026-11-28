@@ -18,17 +18,27 @@
    "shorts"
   ],
   "shorts_from_long_audio": true,
-  "niche": null
+  "niche": "Evrenin ve doğanın gizemleri",
+  "subtopics": [
+   "uzay ve evren",
+   "okyanus derinlikleri",
+   "hayvanlar dünyası",
+   "doğa olayları"
+  ],
+  "rotation": "Alt konular sırayla dönsün; aynı alt konu üst üste gelmesin",
+  "fact_rule": "Hiçbir bilgi ya da rakam uydurulmaz; her iddia kaynakla doğrulanır ve kaynaklar açıklamaya yazılır",
+  "why": "Pixabay kapsamı (2026-11): okyanus 14.210, hayvanlar 11.067, uzay 9.009 stok video"
  },
  "visuals": {
-  "image_provider": "gemini",
-  "image_model": "gemini-3.1-flash-image",
+  "image_provider": "pixabay",
+  "image_model": null,
   "stock_provider": "pixabay",
-  "order": "Önce Pixabay stok video; uygun klip yoksa Gemini görseli"
+  "order": "Önce Pixabay stok video; yoksa Pixabay fotoğraf/çizim + yakınlaştırma-kaydırma hareketi",
+  "optional_generator": "Cloudflare Workers AI (ücretsiz günlük kota) - ileride, istenirse"
  },
  "keys": {
   "elevenlabs": "ortam Network secrets (xi-api-key)",
-  "gemini": "ortam Network secrets (x-goog-api-key) ya da GEMINI_API_KEY değişkeni",
+  "gemini": "Görsel için kullanılmıyor (ücretsiz planda görsel kotası 0); metin için yedek",
   "pixabay": "PIXABAY_API_KEY ortam değişkeni (anahtar adreste gönderiliyor)"
  }
 }
