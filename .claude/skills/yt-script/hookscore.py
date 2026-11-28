@@ -54,7 +54,9 @@ YOU_TR_NOT = {"için","bin","din","kadın","yakın","altın","dün","gün","bug�
 YOU_TR_NOT.discard("kanalın")  # "kanalın" = "your channel" far more often than "of the channel"
 
 # "açanların", "izleyenlerin": participle + genitive ("of those who ..."), not "your"
-PARTICIPLE_GEN = re.compile(r"(y?an|y?en)(ların|lerin|ın|in)$")
+PARTICIPLE_GEN = re.compile(r"(y?an|y?en)(ların|lerin|ın|in)$"
+                            # "metrenin", "tabanının": genitive after a vowel (-nın/-nin), never "your"
+                            r"|[aeıioöuü]n(ın|in|un|ün)$")
 
 def you_tr(text):
     """Count second-person hits in Turkish-lowercased text."""

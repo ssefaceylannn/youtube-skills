@@ -12,7 +12,9 @@ TR_CHARS = set("çğıöşüÇĞİÖŞÜ")
 # Common Turkish words that have no English lookalike; two of them is a confident guess.
 TR_COMMON = {"bir", "ve", "bu", "için", "ile", "değil", "çok", "ne", "neden", "nasıl", "sen", "siz",
              "ben", "biz", "ama", "gibi", "daha", "kadar", "olan", "var", "yok", "mı", "mi", "mu",
-             "mü", "da", "de", "ki", "eğer", "hiç", "her", "şey", "bunu", "şu", "en", "artık"}
+             "mü", "da", "de", "ki", "eğer", "hiç", "her", "şey", "bunu", "şu", "en", "artık",
+             "ilk", "iki", "orada", "burada", "sadece", "insan", "neden", "peki", "ama", "olarak",
+             "sonra", "önce", "kendi", "bile", "yani", "hem", "veya", "yeni", "büyük", "sonra"}
 WORD = r"[a-z0-9çğıöşüâîû'%$.₺]+"
 STEM = 5  # Turkish is agglutinative: compare words on their first letters, not whole forms
 
