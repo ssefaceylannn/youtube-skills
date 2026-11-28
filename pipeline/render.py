@@ -27,7 +27,9 @@ BAD_TAGS = ("ai generated", "generated", "photorealistic", "3d", "animation", "a
             "bee", "honey", "pet", "dog", "cat", "hand", "feeding", "street", "city", "lantern", "fairy lights",
             "string lights", "game", "logo", "text", "template", "abstract", "smoke", "ink", "flowers", "flower",
             "plum", "houses", "streets", "hiking", "man", "woman", "people", "person", "human", "snowman", "holidays",
-            "sculpture", "statue", "figurine", "horse", "autumn", "green grass", "collar", "bell", "sled", "carrot")
+            "sculpture", "statue", "figurine", "horse", "autumn", "green grass", "collar", "bell", "sled", "carrot",
+            "cabin", "interior", "cozy", "fireplace", "cinematic", "majestic", "serene", "emotional moment", "tenderness",
+            "bonding", "affection", "companionship", "loyalty", "togetherness", "unity", "fluffy")
 BAN = set()
 TITLE_FONT = "Montserrat"
 GRADE = "eq=contrast=1.06:saturation=0.9:gamma=0.98,colorbalance=bs=0.05:bm=0.03:rs=-0.02,vignette=PI/5"
@@ -94,7 +96,9 @@ def fits(w, h, mode):
     if h > w: return w >= 1080 and h >= 1920
     return h >= 1920 and h * 9 / 16 >= 1080
 
-def tag_ok(tags, must, also=None):
+def tag_ok(tags, must, also=None, strict=False):
+    # Yapay zeka yukleyicilerinin izi: 20+ etiketli "siirsel" listeler. Pixabay bunlari isaretlemiyor.
+    if strict and tags.count(",") >= 19: return False
     t = " " + re.sub(r"[^a-z0-9 ]+", " ", tags.lower()) + " "
     if any(f" {b} " in t for b in BAD_TAGS): return False
     if not any(f" {m.lower()} " in t for m in must): return False
@@ -115,7 +119,7 @@ def find_visual(query, must, need, used, workdir, mode, seed, also=None):
     for q in tries:
         cands = []
         for h in search(q):
-            if h["id"] in used or str(h["id"]) in BAN or not tag_ok(h["tags"], must, also): continue
+            if h["id"] in used or str(h["id"]) in BAN or not tag_ok(h["tags"], must, also, strict=True): continue
             # uzun video: tam 1920x1080 olan 'medium'i tercih et (disk ve hiz); Shorts: en buyugu
             order = ("medium", "large") if mode == "long" else ("large", "medium")
             for size in order:
@@ -144,14 +148,17 @@ def local_visual(folder, key, mode):
         stem, ext = os.path.splitext(f)
         if stem != key or ext.lower() not in (".jpg", ".jpeg", ".png", ".webp", ".mp4", ".mov"): continue
         path = os.path.join(folder, f); w, h = probe_size(path)
+        meta = {}
+        mp = os.path.join(folder, "kaynaklar.json")
+        if os.path.exists(mp): meta = json.load(open(mp, encoding="utf-8")).get(key, {})
         if ext.lower() in (".mp4", ".mov"):
             if fits(w, h, mode):
-                return {"path": path, "id": "local_" + key, "source": "kanal sahibi tarafından sağlandı", "user": "Kanal arşivi",
+                return {"path": path, "id": "local_" + key, "source": meta.get("source", ""), "user": meta.get("user", ""),
                         "size": f"{w}x{h}", "duration": ffprobe_dur(path), "query": "yerel", "tags": "yerel"}
         else:
             W, H = (1920, 1080) if mode == "long" else (1080, 1920)
             if w >= int(W * 1.15) and h >= int(H * 1.15):
-                return {"path": path, "id": "local_" + key, "source": "kanal sahibi tarafından sağlandı", "user": "Kanal arşivi",
+                return {"path": path, "id": "local_" + key, "source": meta.get("source", ""), "user": meta.get("user", ""),
                         "size": f"{w}x{h}", "duration": 0, "query": "yerel", "tags": "yerel", "photo": True}
         print(f"  ! {f}: {w}x{h} kalite kuralinin altinda, kullanilmadi")
     return None
@@ -162,6 +169,7 @@ OK_LICENSES = ("public domain", "cc0", "pdm", "cc by 2.0", "cc by 2.5", "cc by 3
 def _strip_html(t): return re.sub(r"<[^>]+>", " ", t or "").strip()
 
 def commons_photo(query, must, used, workdir, mode, also=None):
+    if os.environ.get("NO_COMMONS"): return None
     """Son yedek: Wikimedia Commons. Yalnizca kamu mali, CC0 ve CC BY (paylasimli-benzer degil). Buyutme yok."""
     W, H = (1920, 1080) if mode == "long" else (1080, 1920)
     need_w, need_h = int(W * 1.15), int(H * 1.15)
@@ -403,17 +411,42 @@ def main():
         used, used_v, missing, chosen, reused = set(), set(), [], [], []
         def reuse(sc, pos, mode):
             """Son care: ayni turden, en uzak sahnede kullanilmis bir klibi baska bir bolumuyle kullan."""
+            uses = {}
+            for p_, m, v in chosen: uses[v["id"]] = uses.get(v["id"], 0) + 1
+            same_ch = {v["id"] for p_, m, v in chosen if chap_of.get(p_) == chap_of.get(pos)}
             ok = [(abs(pos - p_), v) for p_, m, v in chosen
-                  if m == mode and tag_ok(v["tags"], sc["must"], sc.get("also")) and v["duration"] >= 6 and p_ != pos]
+                  if m == mode and tag_ok(v["tags"], sc["must"], sc.get("also")) and v["duration"] >= 6 and p_ != pos
+                  and uses.get(v["id"], 0) < 2 and v["id"] not in same_ch]
             if not ok: return None
             far = max(ok, key=lambda x: x[0])
             if far[0] < 4: return None            # cok yakin sahnede tekrar goze batar
             reused.append(pos); return dict(far[1])
+        # Kilit: onceki temiz secim yasaklanmadiysa ve dosyasi duruyorsa yeniden aranmaz (kota ve zaman korunur)
+        lock = {}
+        lp = os.path.join(base, "kilit.json")
+        if os.path.exists(lp):
+            for c_, row in enumerate(json.load(open(lp, encoding="utf-8")).get("visuals", [])):
+                for s_, v in enumerate(row):
+                    if v.get("path") and os.path.exists(v["path"]) and str(v["id"]) not in BAN \
+                       and (str(v["id"]).startswith(("u_", "c_", "local_")) or tag_ok(v["tags"], ["a"] if False else [v["tags"].split(",")[0].strip() or "x"], None, strict=True)):
+                        lock[(v.get("q"), c_, s_)] = v
+        def from_lock(ci, si, q):
+            v = lock.get((q, ci, si))
+            if not v: return None
+            used.add(v["id"] if not str(v["id"]).isdigit() else int(v["id"]))
+            photo = v["path"].endswith(".jpg")
+            return {"path": v["path"], "id": v["id"], "source": v.get("source", ""), "user": v.get("user", ""),
+                    "size": v["size"], "duration": 0 if photo else ffprobe_dur(v["path"]), "query": q, "tags": v["tags"],
+                    **({"photo": True} if photo else {})}
+        chap_of, k_ = {}, 0
+        for ci_, ch_ in enumerate(chapters):
+            for _ in ch_["scenes"]: chap_of[k_] = ci_; k_ += 1
         pos = 0
         for ci, ch in enumerate(chapters):
             for si, sc in enumerate(ch["scenes"]):
                 need = len(sc["text"]) / CPS + (P if si == 0 and ci > 0 else 0) + 0.6
                 sc["visual"] = (local_visual(os.path.join(os.path.dirname(plan_path), "gorseller"), f"{ci}.{si}", "long")
+                                or from_lock(ci, si, sc["query"])
                                 or find_visual(sc["query"], sc["must"], need, used, work, "long", f"{ci}-{si}", sc.get("also"))
                                 or reuse(sc, pos, "long"))
                 if sc["visual"]: chosen.append((pos, "long", sc["visual"]))
@@ -440,7 +473,8 @@ def main():
         json.dump({"chars": chars, "to_spend": need_chars, "quota_left": limit_q - used_q,
                    "visuals": [[{"q": s["query"], "id": s["visual"]["id"], "size": s["visual"]["size"], "tags": s["visual"]["tags"],
                                  "v": (s.get("visual_v") or {}).get("size"), "vid": (s.get("visual_v") or {}).get("id"),
-                                 "path": s["visual"]["path"], "vpath": (s.get("visual_v") or {}).get("path")} for s in c["scenes"]] for c in chapters]},
+                                 "path": s["visual"]["path"], "vpath": (s.get("visual_v") or {}).get("path"),
+                                 "source": s["visual"].get("source"), "user": s["visual"].get("user")} for s in c["scenes"]] for c in chapters]},
                   open(os.path.join(base, "preflight.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         if need_chars > (limit_q - used_q) - 200:
             st.begin("voice", "Seslendirme"); st.end(f"Kota yetersiz: {need_chars} gerekli, {limit_q - used_q} var", ok=False)

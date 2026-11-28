@@ -2,3 +2,9 @@ __pycache__/
 *.pyc
 ornekler/
 cikti/
+uretim/*/gorseller/*.jpg
+uretim/*/gorseller/*.jpeg
+uretim/*/gorseller/*.png
+uretim/*/gorseller/*.webp
+uretim/*/gorseller/*.mp4
+uretim/*/gorseller/*.mov

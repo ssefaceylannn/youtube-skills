@@ -226,43 +226,26 @@
     },
     {
      "text": "Tilkiler en çok kuzeydoğu yönüne atladığında avı yakalıyordu. Başka yönlerde başarı çok daha düşüktü.",
-     "query": "fox field",
+     "query": "snow field winter",
      "must": [
-      "fox"
+      "snow"
      ],
      "query_v": "red fox",
      "also": [
-      "snow",
-      "winter",
-      "ice",
-      "frozen",
-      "frost",
-      "arctic",
-      "snowy",
-      "cold",
-      "blizzard",
-      "snowfall"
+      "field",
+      "meadow",
+      "landscape",
+      "winter"
      ]
     },
     {
      "text": "Araştırmacıların fikri şu: tilki, Dünya'nın manyetik alanını bir tür mesafe ölçer gibi kullanıyor olabilir. Ama bu henüz kanıtlanmış değil.",
-     "query": "fox portrait",
+     "query": "aurora borealis",
      "must": [
-      "fox"
+      "aurora",
+      "northern lights"
      ],
-     "query_v": "fox nature",
-     "also": [
-      "snow",
-      "winter",
-      "ice",
-      "frozen",
-      "frost",
-      "arctic",
-      "snowy",
-      "cold",
-      "blizzard",
-      "snowfall"
-     ]
+     "query_v": "fox nature"
     }
    ]
   },
@@ -364,17 +347,19 @@
     },
     {
      "text": "Bahar gelip toprak ısındığında, kalp kendiliğinden yeniden atmaya başlıyor. Kurbağa yaklaşık iki gün içinde normal hayatına dönüyor.",
-     "query": "common frog",
+     "query": "snow melting forest",
      "must": [
-      "frog"
+      "melting",
+      "melt",
+      "thaw",
+      "thawing"
      ],
      "query_v": "frog",
      "also": [
-      "common frog",
-      "pond",
-      "water",
-      "grass frog",
-      "spawn"
+      "snow",
+      "ice",
+      "spring",
+      "forest"
      ]
     }
    ]
@@ -663,42 +648,32 @@
     },
     {
      "text": "Aşağı inen sıcak kan, ısısını yukarı çıkan soğuk kana veriyor. Böylece ısı gövdede kalıyor, patiye çok azı ulaşıyor.",
-     "query": "wolf pack",
+     "query": "animal tracks snow",
      "must": [
-      "wolf",
-      "wolves"
+      "tracks",
+      "footprints",
+      "footprint",
+      "paw",
+      "traces"
      ],
      "also": [
-      "snow",
-      "winter",
-      "ice",
-      "frozen",
-      "frost",
-      "arctic",
-      "snowy",
-      "cold",
-      "blizzard",
-      "snowfall"
+      "snow"
      ]
     },
     {
      "text": "Pati soğuk kalıyor, ama dokunun zarar göreceği noktanın hemen üstünde.",
-     "query": "wolf forest",
+     "query": "frozen ground snow",
      "must": [
-      "wolf",
-      "wolves"
+      "snow",
+      "frost",
+      "frozen"
      ],
      "also": [
-      "snow",
-      "winter",
-      "ice",
-      "frozen",
-      "frost",
-      "arctic",
-      "snowy",
-      "cold",
-      "blizzard",
-      "snowfall"
+      "ground",
+      "closeup",
+      "close up",
+      "macro",
+      "grass"
      ]
     },
     {
@@ -802,20 +777,14 @@
     },
     {
      "text": "Kürkün altında ise kalınlığı on bir santimetreye varabilen bir yağ tabakası var. Buzlu suda bile onu sıcak tutuyor.",
-     "query": "polar bear water",
+     "query": "arctic sea ice water",
      "must": [
-      "polar bear",
-      "ice bear",
-      "icebear"
-     ],
-     "also": [
-      "arctic",
-      "ice",
       "sea ice",
-      "snow",
-      "wildlife",
-      "svalbard",
-      "wild"
+      "ice floe",
+      "ice floes",
+      "drift ice",
+      "arctic",
+      "iceberg"
      ]
     },
     {
@@ -879,16 +848,16 @@
     },
     {
      "text": "Alaska'nın Fairbanks şehrinde, son yüzyılın kayıtlarına göre aralık ayında eksi kırkın altına inen geceler, sıfırın üstüne çıkan günlerden daha sık.",
-     "query": "snowy landscape night",
+     "query": "moon snow night",
      "must": [
-      "snow",
-      "snowy"
+      "moon",
+      "night"
      ],
      "also": [
-      "night",
-      "moon",
-      "dark",
-      "stars"
+      "snow",
+      "winter",
+      "frozen",
+      "snowy"
      ]
     },
     {
@@ -1009,24 +978,22 @@
     },
     {
      "text": "Erkek, yumurtayı ayaklarının üstünde, karnındaki deri kıvrımının altında tutuyor.",
-     "query": "penguin snow",
+     "query": "antarctica ice",
      "must": [
-      "emperor penguin",
-      "emperor"
-     ],
-     "also": [
-      "penguin"
+      "antarctica",
+      "antarctic",
+      "ice",
+      "glacier"
      ]
     },
     {
      "text": "Ve hiç yemek yemeden bekliyor. Yavru çıkana kadar yaklaşık dört ay aç kalıyor, vücut ağırlığının neredeyse yarısını kaybediyor.",
-     "query": "penguin colony",
+     "query": "antarctica blizzard",
      "must": [
-      "emperor penguin",
-      "emperor"
-     ],
-     "also": [
-      "penguin"
+      "antarctica",
+      "antarctic",
+      "blizzard",
+      "snowstorm"
      ]
     },
     {
@@ -1042,24 +1009,22 @@
     },
     {
      "text": "Bir çalışmada, dışarısı ortalama eksi on yediyken kümenin içinde sıcaklığın sıfırın üstüne çıktığı ölçüldü. Kümelenmek ısı kaybını yarıya kadar azaltabiliyor.",
-     "query": "penguin ice",
+     "query": "antarctic ice shelf",
      "must": [
-      "emperor penguin",
-      "emperor"
-     ],
-     "also": [
-      "penguin"
+      "antarctica",
+      "antarctic",
+      "ice shelf",
+      "glacier"
      ]
     },
     {
      "text": "Ve kimse hep dışarıda kalmıyor. Rüzgâra bakan kenardakiler yavaşça kümenin yanından dolaşıp, rüzgâr almayan tarafa geçiyor.",
-     "query": "penguins walking",
+     "query": "antarctica glacier",
      "must": [
-      "emperor penguin",
-      "emperor"
-     ],
-     "also": [
-      "penguin"
+      "antarctica",
+      "antarctic",
+      "glacier",
+      "iceberg"
      ]
     }
    ]
@@ -1229,24 +1194,35 @@
   "formula": "Soru (The Question)"
  },
  "ban": [
+  "102536",
+  "102543",
+  "106674",
   "107526",
+  "107573",
   "1287",
   "13441",
   "142400",
   "143084",
+  "149320",
   "180813",
   "1948",
   "1951",
+  "19574",
   "206294",
   "247501",
   "249784",
   "253308",
+  "257544",
+  "273327",
   "282995",
   "287508",
   "321568",
   "329461",
+  "332912",
   "333600",
   "35699",
+  "35700",
+  "44142",
   "57273",
   "6837",
   "6948",
