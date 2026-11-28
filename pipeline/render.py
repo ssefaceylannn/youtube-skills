@@ -12,7 +12,7 @@ Kalite kurallari (kanal kurali): kaynak klip >= 1920x1080 (uzun) / >= 1080x1920 
 buyutme yok. Yapay zeka uretimi, 3D, animasyon ve hayvanat bahcesi etiketli klipler elenir.
 Her sahnenin klibi, etiketlerinde sahnenin "must" kelimelerinden birini tasimak zorundadir.
 """
-import base64, datetime, hashlib, json, math, os, random, re, shutil, subprocess, sys, urllib.parse, urllib.request
+import base64, datetime, hashlib, json, math, os, random, re, shutil, subprocess, sys, urllib.error, urllib.parse, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CONFIG = json.load(open(os.path.join(HERE, "config.json"), encoding="utf-8"))
@@ -25,7 +25,9 @@ BAD_TAGS = ("ai generated", "generated", "photorealistic", "3d", "animation", "a
             "manga", "fantasy", "fairy", "toy", "plush", "christmas", "santa", "xmas", "drawing", "sketch", "painting",
             "enclosure", "captive", "aquarium", "pool", "summer", "spring flowers", "blossom", "cherry", "beach",
             "bee", "honey", "pet", "dog", "cat", "hand", "feeding", "street", "city", "lantern", "fairy lights",
-            "string lights", "game", "logo", "text", "template", "abstract", "smoke", "ink")
+            "string lights", "game", "logo", "text", "template", "abstract", "smoke", "ink", "flowers", "flower",
+            "plum", "houses", "streets", "hiking", "man", "woman", "people", "person", "human", "snowman", "holidays")
+BAN = set()
 TITLE_FONT = "Montserrat"
 GRADE = "eq=contrast=1.06:saturation=0.9:gamma=0.98,colorbalance=bs=0.05:bm=0.03:rs=-0.02,vignette=PI/5"
 
@@ -112,7 +114,7 @@ def find_visual(query, must, need, used, workdir, mode, seed, also=None):
     for q in tries:
         cands = []
         for h in search(q):
-            if h["id"] in used or not tag_ok(h["tags"], must, also): continue
+            if h["id"] in used or str(h["id"]) in BAN or not tag_ok(h["tags"], must, also): continue
             # uzun video: tam 1920x1080 olan 'medium'i tercih et (disk ve hiz); Shorts: en buyugu
             order = ("medium", "large") if mode == "long" else ("large", "medium")
             for size in order:
@@ -131,6 +133,9 @@ def find_visual(query, must, need, used, workdir, mode, seed, also=None):
                         "size": f"{w}x{hh}", "duration": ffprobe_dur(path), "query": q, "tags": h["tags"]}
     return unsplash_photo(query, must, used, workdir, mode, also)
 
+UNSPLASH_OFF = False
+_unsplash_cache = {}
+
 def unsplash_photo(query, must, used, workdir, mode, also=None):
     """Yedek: Unsplash fotografi. Hareket icin %15 pay gerekir; foto asla buyutulmez."""
     p = os.path.expanduser("~/.config/yt/unsplash_key")
@@ -139,13 +144,22 @@ def unsplash_photo(query, must, used, workdir, mode, also=None):
     hdr = {"Authorization": f"Client-ID {k}", "Accept-Version": "v1"}
     W, H = (1920, 1080) if mode == "long" else (1080, 1920)
     need_w, need_h = int(W * 1.15), int(H * 1.15)
+    global UNSPLASH_OFF
+    if UNSPLASH_OFF: return None
     for q in [query] + [w for w in must if " " not in w]:
-        d = http_json("https://api.unsplash.com/search/photos?" + urllib.parse.urlencode(
-            {"query": q, "per_page": 30, "orientation": "landscape" if mode == "long" else "portrait",
-             "content_filter": "high"}), headers=hdr)
-        for r in d.get("results", []):
+        key = (q, mode)
+        if key not in _unsplash_cache:
+            try:
+                _unsplash_cache[key] = http_json("https://api.unsplash.com/search/photos?" + urllib.parse.urlencode(
+                    {"query": q, "per_page": 30, "orientation": "landscape" if mode == "long" else "portrait",
+                     "content_filter": "high"}), headers=hdr).get("results", [])
+            except urllib.error.HTTPError as e:
+                if e.code in (403, 429):   # saatlik kota doldu: bu calismada Unsplash'i birak
+                    UNSPLASH_OFF = True; print("  ! Unsplash kotasi doldu, yalnizca Pixabay ile devam"); return None
+                raise
+        for r in _unsplash_cache[key]:
             uid = "u_" + r["id"]
-            if uid in used: continue
+            if uid in used or uid in BAN: continue
             text = " ".join(filter(None, [r.get("alt_description"), r.get("description")] +
                                    [t.get("title") for t in r.get("tags", []) or []]))
             if not tag_ok(text, must, also): continue
@@ -296,6 +310,7 @@ def main():
     if not a or not os.path.exists(a[0]): print(__doc__); sys.exit(1)
     plan_path = a[0]; preflight = "--preflight" in a
     plan = json.load(open(plan_path, encoding="utf-8"))
+    BAN.update(map(str, plan.get("ban", [])))
     base = os.path.join("cikti", plan["id"]); work = os.path.join(base, "_is"); os.makedirs(work, exist_ok=True)
     st = Status(os.path.join(base, "durum.json"))
     chapters = plan["chapters"]; P = float(plan.get("pause_after_chapter", 2.5))
@@ -304,15 +319,30 @@ def main():
     try:
         # ---- 1. gorseller (ucretsiz)
         st.begin("visuals", "Görseller (Pixabay, ≥1080p, gerçek çekim)")
-        used, missing = set(), []
+        used, used_v, missing, chosen, reused = set(), set(), [], [], []
+        def reuse(sc, pos, mode):
+            """Son care: ayni turden, en uzak sahnede kullanilmis bir klibi baska bir bolumuyle kullan."""
+            ok = [(abs(pos - p_), v) for p_, m, v in chosen
+                  if m == mode and tag_ok(v["tags"], sc["must"], sc.get("also")) and v["duration"] >= 6 and p_ != pos]
+            if not ok: return None
+            far = max(ok, key=lambda x: x[0])
+            if far[0] < 4: return None            # cok yakin sahnede tekrar goze batar
+            reused.append(pos); return dict(far[1])
+        pos = 0
         for ci, ch in enumerate(chapters):
             for si, sc in enumerate(ch["scenes"]):
                 need = len(sc["text"]) / CPS + (P if si == 0 and ci > 0 else 0) + 0.6
-                sc["visual"] = find_visual(sc["query"], sc["must"], need, used, work, "long", f"{ci}-{si}", sc.get("also"))
-                if not sc["visual"]: missing.append(f"uzun {ci}.{si} '{sc['query']}'")
+                sc["visual"] = (find_visual(sc["query"], sc["must"], need, used, work, "long", f"{ci}-{si}", sc.get("also"))
+                                or reuse(sc, pos, "long"))
+                if sc["visual"]: chosen.append((pos, "long", sc["visual"]))
+                else: missing.append(f"uzun {ci}.{si} '{sc['query']}'")
                 if (ci, si) in short_scenes:
-                    sc["visual_v"] = find_visual(sc.get("query_v", sc["query"]), sc["must"], need, used, work, "short", f"v{ci}-{si}", sc.get("also"))
-                    if not sc["visual_v"]: missing.append(f"dikey {ci}.{si} '{sc.get('query_v', sc['query'])}'")
+                    sc["visual_v"] = (find_visual(sc.get("query_v", sc["query"]), sc["must"], need, used_v, work, "short", f"v{ci}-{si}", sc.get("also"))
+                                      or reuse(sc, pos, "short"))
+                    if sc["visual_v"]: chosen.append((pos, "short", sc["visual_v"]))
+                    else: missing.append(f"dikey {ci}.{si} '{sc.get('query_v', sc['query'])}'")
+                pos += 1
+        if reused: print(f"  yeniden kullanilan klip: {len(reused)} sahne")
         n = sum(1 for c in chapters for s in c["scenes"])
         if missing:
             st.end("Eksik: " + "; ".join(missing), ok=False); st.close(False)
@@ -327,7 +357,8 @@ def main():
               f"kota {limit_q - used_q} kaldi; tahmini sure {(chars / CPS + P * (len(chapters) - 1)) / 60:.1f} dk")
         json.dump({"chars": chars, "to_spend": need_chars, "quota_left": limit_q - used_q,
                    "visuals": [[{"q": s["query"], "id": s["visual"]["id"], "size": s["visual"]["size"], "tags": s["visual"]["tags"],
-                                 "v": (s.get("visual_v") or {}).get("size")} for s in c["scenes"]] for c in chapters]},
+                                 "v": (s.get("visual_v") or {}).get("size"), "vid": (s.get("visual_v") or {}).get("id"),
+                                 "path": s["visual"]["path"], "vpath": (s.get("visual_v") or {}).get("path")} for s in c["scenes"]] for c in chapters]},
                   open(os.path.join(base, "preflight.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         if need_chars > (limit_q - used_q) - 200:
             st.begin("voice", "Seslendirme"); st.end(f"Kota yetersiz: {need_chars} gerekli, {limit_q - used_q} var", ok=False)

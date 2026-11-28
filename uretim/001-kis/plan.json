@@ -58,11 +58,15 @@
     },
     {
      "text": "Bir kurbağanın kalbi duruyor, baharda yeniden atıyor.",
-     "query": "frozen pond",
+     "query": "frozen lake",
      "must": [
       "frozen",
-      "ice",
-      "pond"
+      "ice"
+     ],
+     "also": [
+      "pond",
+      "lake",
+      "water"
      ]
     },
     {
@@ -107,9 +111,17 @@
     },
     {
      "text": "Kar, içinde bolca hava tutan bir örtü. Ve hava, ısıyı kötü iletir.",
-     "query": "snowfall forest",
+     "query": "snowflakes macro",
      "must": [
-      "snow"
+      "snow",
+      "snowflake",
+      "snowflakes"
+     ],
+     "also": [
+      "macro",
+      "close up",
+      "closeup",
+      "crystal"
      ]
     },
     {
@@ -288,13 +300,20 @@
     },
     {
      "text": "Hava soğuyunca ne yapıyor, biliyor musun? Hiçbir şey. Donmasına izin veriyor.",
-     "query": "ice crystals",
+     "query": "ice crystals macro",
      "must": [
-      "ice",
+      "ice crystals",
       "frost",
-      "frozen"
+      "hoarfrost",
+      "ice"
      ],
-     "query_v": "ice frost"
+     "query_v": "ice frost",
+     "also": [
+      "macro",
+      "close up",
+      "crystal",
+      "crystals"
+     ]
     },
     {
      "text": "Vücudundaki suyun büyük kısmı buza dönüyor. Kalbi duruyor. Nefes almıyor. Beyninde ölçülebilir bir hareket kalmıyor.",
@@ -317,13 +336,21 @@
     },
     {
      "text": "Bu şeker, hücrelerin içinin buz tutmasını zorlaştırıyor. Buz, daha çok hücrelerin arasında kalıyor.",
-     "query": "frost crystals macro",
+     "query": "hoarfrost macro",
      "must": [
       "frost",
-      "ice crystals",
       "hoarfrost"
      ],
-     "query_v": "frost"
+     "query_v": "frost",
+     "also": [
+      "macro",
+      "close up",
+      "crystal",
+      "crystals",
+      "plant",
+      "leaf",
+      "grass"
+     ]
     },
     {
      "text": "Alaska'daki araştırmalarda, doğal ortamında donan kurbağaların bazı dokularında, laboratuvarda dondurulanlara göre on kattan fazla glikoz bulundu.",
@@ -337,11 +364,18 @@
     },
     {
      "text": "Bahar gelip toprak ısındığında, kalp kendiliğinden yeniden atmaya başlıyor. Kurbağa yaklaşık iki gün içinde normal hayatına dönüyor.",
-     "query": "frog",
+     "query": "common frog",
      "must": [
       "frog"
      ],
-     "query_v": "frog"
+     "query_v": "frog",
+     "also": [
+      "common frog",
+      "pond",
+      "water",
+      "grass frog",
+      "spawn"
+     ]
     }
    ]
   },
@@ -461,22 +495,18 @@
    "scenes": [
     {
      "text": "Daha kuzeye gidelim. Burada kışın asıl sorunu sadece soğuk değil. Karanlık.",
-     "query": "reindeer snow",
+     "query": "reindeer lapland",
      "must": [
-      "reindeer",
-      "caribou"
+      "reindeer"
      ],
      "also": [
-      "snow",
-      "winter",
-      "ice",
-      "frozen",
-      "frost",
+      "lapland",
+      "finland",
+      "norway",
+      "sami",
       "arctic",
-      "snowy",
-      "cold",
-      "blizzard",
-      "snowfall"
+      "snow",
+      "winter"
      ]
     },
     {
@@ -491,86 +521,70 @@
     },
     {
      "text": "Ren geyiklerinin gözünün arkasında, ışığı geri yansıtan bir tabaka var. Gece bir hayvanın gözü fenerle parladığında gördüğün şey bu.",
-     "query": "reindeer",
+     "query": "reindeer lapland",
      "must": [
-      "reindeer",
-      "caribou"
+      "reindeer"
      ],
      "query_v": "reindeer",
      "also": [
-      "snow",
-      "winter",
-      "ice",
-      "frozen",
-      "frost",
+      "lapland",
+      "finland",
+      "norway",
+      "sami",
       "arctic",
-      "snowy",
-      "cold",
-      "blizzard",
-      "snowfall"
+      "snow",
+      "winter"
      ]
     },
     {
      "text": "Yazın bu tabaka altın rengi. Kışın maviye dönüyor.",
-     "query": "reindeer winter",
+     "query": "reindeer lapland",
      "must": [
-      "reindeer",
-      "caribou"
+      "reindeer"
      ],
      "query_v": "reindeer winter",
      "also": [
-      "snow",
-      "winter",
-      "ice",
-      "frozen",
-      "frost",
+      "lapland",
+      "finland",
+      "norway",
+      "sami",
       "arctic",
-      "snowy",
-      "cold",
-      "blizzard",
-      "snowfall"
+      "snow",
+      "winter"
      ]
     },
     {
      "text": "Mavi tabaka ışığın daha azını dışarı yansıtıyor, daha fazlasını gözün içinde tutuyor.",
-     "query": "reindeer herd snow",
+     "query": "reindeer lapland",
      "must": [
-      "reindeer",
-      "caribou"
+      "reindeer"
      ],
      "query_v": "reindeer snow",
      "also": [
-      "snow",
-      "winter",
-      "ice",
-      "frozen",
-      "frost",
+      "lapland",
+      "finland",
+      "norway",
+      "sami",
       "arctic",
-      "snowy",
-      "cold",
-      "blizzard",
-      "snowfall"
+      "snow",
+      "winter"
      ]
     },
     {
      "text": "Araştırmacılara göre kış gözü, yaz gözüne kıyasla ışığa en az bin kat daha duyarlı.",
-     "query": "reindeer close",
+     "query": "reindeer lapland",
      "must": [
-      "reindeer",
-      "caribou"
+      "reindeer"
      ],
      "query_v": "reindeer herd",
      "also": [
-      "snow",
-      "winter",
-      "ice",
-      "frozen",
-      "frost",
+      "lapland",
+      "finland",
+      "norway",
+      "sami",
       "arctic",
-      "snowy",
-      "cold",
-      "blizzard",
-      "snowfall"
+      "snow",
+      "winter"
      ]
     },
     {
@@ -589,11 +603,11 @@
    "scenes": [
     {
      "text": "Ama her hayvan için asıl düşman soğuğun kendisi değil.",
-     "query": "deer snow",
+     "query": "white-tailed deer snow",
      "must": [
-      "deer",
-      "roe deer",
-      "white tailed deer"
+      "white tailed deer",
+      "whitetail",
+      "white tailed"
      ],
      "also": [
       "snow",
@@ -610,11 +624,11 @@
     },
     {
      "text": "Minnesota'daki yaban hayatı uzmanlarına göre beyaz kuyruklu geyik için derin kar, düşük sıcaklıktan çok daha tehlikeli.",
-     "query": "deer winter",
+     "query": "whitetail deer winter",
      "must": [
-      "deer",
-      "roe deer",
-      "white tailed deer"
+      "white tailed deer",
+      "whitetail",
+      "white tailed"
      ],
      "also": [
       "snow",
@@ -631,11 +645,11 @@
     },
     {
      "text": "Çünkü derin karda yürümek, yazdan biriktirdiği yağı çok daha hızlı tüketiyor.",
-     "query": "deer walking snow",
+     "query": "white-tailed deer",
      "must": [
-      "deer",
-      "roe deer",
-      "white tailed deer"
+      "white tailed deer",
+      "whitetail",
+      "white tailed"
      ],
      "also": [
       "snow",
@@ -652,11 +666,11 @@
     },
     {
      "text": "Kar derinleşince geyikler iğne yapraklı ağaçların altına, karın daha ince olduğu yerlere toplanıyor.",
-     "query": "deer forest winter",
+     "query": "whitetail deer snow",
      "must": [
-      "deer",
-      "roe deer",
-      "white tailed deer"
+      "white tailed deer",
+      "whitetail",
+      "white tailed"
      ],
      "also": [
       "snow",
@@ -673,11 +687,11 @@
     },
     {
      "text": "Bu kışlama yerlerinin nerede olduğunu ve oraya giden yolları, nesilden nesile öğrenerek aktardıkları düşünülüyor.",
-     "query": "deer herd snow",
+     "query": "white-tailed deer winter",
      "must": [
-      "deer",
-      "roe deer",
-      "white tailed deer"
+      "white tailed deer",
+      "whitetail",
+      "white tailed"
      ],
      "also": [
       "snow",
@@ -968,17 +982,23 @@
      "text": "Eksi kırk, Selsiyus ile Fahrenhaytın aynı sayıyı gösterdiği tek sıcaklık.",
      "query": "snowstorm",
      "must": [
-      "snow",
-      "winter",
-      "cold"
+      "snowstorm",
+      "blizzard",
+      "snowfall"
      ]
     },
     {
      "text": "Alaska'nın Fairbanks şehrinde, son yüzyılın kayıtlarına göre aralık ayında eksi kırkın altına inen geceler, sıfırın üstüne çıkan günlerden daha sık.",
-     "query": "snow night",
+     "query": "snowy landscape night",
      "must": [
       "snow",
-      "winter"
+      "snowy"
+     ],
+     "also": [
+      "night",
+      "moon",
+      "dark",
+      "stars"
      ]
     },
     {
@@ -1159,7 +1179,7 @@
    "scenes": [
     {
      "text": "Şimdi başta sana söz verdiğim sincaba dönelim.",
-     "query": "ground squirrel",
+     "query": "squirrel snow",
      "must": [
       "squirrel"
      ],
@@ -1312,58 +1332,38 @@
    ]
   }
  ],
- "shorts": [
-  {
-   "title": "Kışın gözlerinin rengi değişen hayvan",
-   "chapter": 5,
-   "scenes": [
-    2,
-    3,
-    4,
-    5,
-    6
-   ]
-  },
-  {
-   "title": "Kalbi duran ama ölmeyen kurbağa",
-   "chapter": 2,
-   "scenes": [
-    1,
-    2,
-    3,
-    4,
-    5,
-    7
-   ]
-  },
-  {
-   "title": "Vücut ısısı sıfırın altına inen sincap",
-   "chapter": 11,
-   "scenes": [
-    1,
-    2,
-    3,
-    4,
-    5,
-    6
-   ]
-  },
-  {
-   "title": "Kutup ayısının asıl sorunu soğuk değil",
-   "chapter": 8,
-   "scenes": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5
-   ]
-  }
- ],
+ "shorts": [],
  "hook": {
   "scored": "-40'ta vücudun 35'in altına inerse ölüm riskine girersin. Ama sincap -2,9'a kadar iniyor, hiç donmuyor. Nasıl mı?",
   "score": 100,
   "formula": "Soru (The Question)"
- }
+ },
+ "ban": [
+  "107526",
+  "1287",
+  "13441",
+  "142400",
+  "143084",
+  "180813",
+  "1948",
+  "1951",
+  "206294",
+  "247501",
+  "249784",
+  "253308",
+  "282995",
+  "287508",
+  "321568",
+  "329461",
+  "333600",
+  "35699",
+  "57273",
+  "6837",
+  "6948",
+  "6949",
+  "6950",
+  "81455",
+  "91545"
+ ],
+ "shorts_manual_removed": "Shorts seçimi yt-shorts skill'ine bırakıldı (seslendirmeden sonra transkriptten)."
 }
